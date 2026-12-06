@@ -1,0 +1,24 @@
+{
+  "as_of_date": "2026-12-06",
+  "urgent_days": 14,
+  "match_min_confidence": 0.80,
+  "match_min_margin": 0.10,
+  "max_retries": 2,
+  "max_file_bytes": 1000000,
+  "single_value_fact_types": ["incident_date", "incident_location", "claim_number", "policy_number"],
+  "model": "mock",
+  "model_name": "mock-model-1",
+  "real_model_name": "claude-sonnet-5-5",
+  "prompt_version": "p1",
+  "users": {
+    "ivy":  {"role": "intake",    "matters": []},
+    "pat":  {"role": "paralegal", "matters": ["M-001", "M-002"]},
+    "sam":  {"role": "paralegal", "matters": ["M-002"]},
+    "alex": {"role": "attorney",  "matters": ["M-001", "M-002"]}
+  },
+  "permissions": {
+    "intake":    ["process", "view_exceptions"],
+    "paralegal": ["view_queue", "view_exceptions", "review", "assign", "report", "approve_draft"],
+    "attorney":  ["view_queue", "view_exceptions", "review", "assign", "report", "approve_draft", "resolve_escalated"]
+  }
+}
